@@ -59,13 +59,18 @@ jobs:
         with: { path: dist, merge-multiple: true }
       - name: Montar o latest.json que o app consulta
         working-directory: dist
+        shell: bash
         run: |
+          find . -mindepth 2 -type f -exec mv -t . {} +
+          find . -mindepth 1 -type d -empty -delete
           url="https://github.com/$GITHUB_REPOSITORY/releases/download/$GITHUB_REF_NAME"
           entry() { jq -n --arg k "$1" --arg u "$url/$(basename "$2")" --rawfile s "$2.sig" '{($k): {url: $u, signature: $s}}'; }
           { entry windows-x86_64 *-setup.exe; entry linux-x86_64-appimage *.AppImage; entry linux-x86_64-deb *.deb; } |
             jq -s --arg v "${GITHUB_REF_NAME#v}" --arg d "$(date -u +%FT%TZ)" '{version: $v, pub_date: $d, platforms: add}' > latest.json
           rm -- *.sig
+          jq -e '.platforms | length == 3 and all(.[]; .signature != "")' latest.json
           cat latest.json
+          ls -l
       - name: Publicar a release
         if: github.ref_type == 'tag'
         env:
