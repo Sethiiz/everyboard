@@ -10,6 +10,8 @@ Os instaladores ficam em [Releases](https://github.com/Sethiiz/everyboard/releas
 - Debian / Ubuntu: `.deb`.
 - Outras distribuições Linux: `.AppImage` (dê permissão de execução antes de abrir).
 
+O app avisa quando sai uma versão nova e atualiza pelo botão "Atualizar". Para isso consulta o GitHub ao abrir; nenhum quadro é enviado. Cada atualização é assinada, e o app recusa arquivos com assinatura diferente.
+
 ## O vault
 
 - `Nome do quadro.lousa`: JSON com um item por linha, bom para versionar no Git.
@@ -43,19 +45,24 @@ O workflow `.github/workflows/build.yml` gera Linux e Windows no GitHub Actions,
        git tag v0.2.0
        git push origin main v0.2.0
 
-O workflow confere se a tag bate com a versão do app, roda os testes, compila e publica a release com os instaladores.
+O workflow confere se a tag bate com a versão do app, roda os testes, compila, assina e publica a release com os instaladores e o `latest.json`, que os apps instalados consultam. A chave de assinatura fica nos segredos `TAURI_SIGNING_PRIVATE_KEY` e `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` do repositório.
 
 ## Desenvolver
 
     pnpm tauri dev                    # app
     pnpm dev                          # só a interface, no navegador, salvando no localStorage
     cd src-tauri && cargo test        # testes do vault
+    pnpm lint                         # análise estática (pnpm format corrige)
 
-| Arquivo | O que faz |
+| Pasta | O que tem |
 | --- | --- |
-| `src/board.ts` | Estado do quadro, desfazer, autosave |
-| `src/Canvas.tsx` | Gestos do mouse, atalhos, editor de texto |
-| `src/render.ts` | Desenho dos itens, cores e temas |
-| `src/geometry.ts` | Colisão, redimensionamento, setas presas |
-| `src/Bars.tsx` | Barras de ferramentas |
-| `src-tauri/src/vault.rs` | Leitura e gravação no disco |
+| `src/app` | Tela inicial, miniaturas e abertura dos quadros |
+| `src/core` | Estado do quadro, tipos, formato do arquivo e validação |
+| `src/canvas` | Mouse, teclado, área de transferência e gestos |
+| `src/draw` | Desenho dos itens, inclusive em zoom extremo |
+| `src/geometry` | Colisão, curvas, redimensionamento, setas presas |
+| `src/actions` | Criar, colar, importar imagem, exportar |
+| `src/ui` | Barras, menus e painéis |
+| `src/themes` | Cores e temas |
+| `src/storage` | Acesso ao disco (app) ou ao navegador (desenvolvimento) |
+| `src-tauri/src` | Comandos do app e gravação do vault |

@@ -21,7 +21,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src ipc: http://ipc.localhost"
+      "csp": "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; connect-src ipc: http://ipc.localhost; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'"
     }
   },
   "bundle": {
@@ -45,6 +45,13 @@
           "PortugueseBR"
         ]
       }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDg2OEE5NTcwRjU1QUI3MTkKUldRWnQxcjFjSldLaHFMcXFORCtmdXZ4NUNUNityZzd1cXJ2OEtCNlc4SXg2WkE0ZDArWG9kOTUK",
+      "endpoints": ["https://github.com/Sethiiz/everyboard/releases/latest/download/latest.json"],
+      "windows": { "installMode": "passive" }
     }
   }
 }

@@ -1,0 +1,281 @@
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 5px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgb(10 30 22 / 0.12);
+}
+.bar hr,
+.group hr {
+  width: 1px;
+  height: 22px;
+  border: 0;
+  background: var(--line);
+  margin: 0 5px;
+  flex: none;
+}
+.group {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.btn {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  flex: none;
+}
+.btn:hover {
+  background: var(--hover);
+}
+.btn.on {
+  background: var(--on);
+  color: var(--accent);
+}
+[data-theme="dark"] .btn.on {
+  color: var(--text);
+}
+.btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  background: none;
+}
+.swatch {
+  width: 24px;
+  height: 24px;
+  margin: 0 3px;
+  border-radius: 50%;
+  border: 2px solid var(--panel);
+  box-shadow: 0 0 0 1px var(--line);
+  flex: none;
+}
+.swatch.on {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.dot {
+  display: block;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.bottom {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.bottom > .bar {
+  pointer-events: auto;
+}
+.floating {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.quick {
+  position: absolute;
+  z-index: 2;
+  padding: 6px;
+}
+.pop {
+  position: relative;
+}
+.gridpick {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 12px);
+  right: 0;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  padding: 10px;
+}
+.gridpick > div {
+  display: flex;
+}
+.gridpick label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 3px;
+  cursor: pointer;
+}
+.gridpick input {
+  width: 64px;
+  height: 30px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: none;
+  cursor: pointer;
+}
+.gridpick .text:disabled {
+  opacity: 0.45;
+  cursor: default;
+  background: none;
+}
+.tints {
+  position: absolute;
+  z-index: 3;
+  top: calc(100% + 12px);
+  right: 0;
+  flex-direction: column;
+  align-items: stretch;
+}
+.tints button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 7px;
+  white-space: nowrap;
+  text-align: left;
+}
+.tints button:hover {
+  background: var(--hover);
+}
+.tints button.on {
+  background: var(--on);
+}
+.tints i {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid;
+  flex: none;
+}
+.tl,
+.tr {
+  position: absolute;
+  top: 12px;
+}
+.tl {
+  left: 12px;
+}
+.tr {
+  right: 12px;
+}
+.title {
+  width: 200px;
+  height: 34px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 7px;
+  background: none;
+  font-weight: 700;
+  text-overflow: ellipsis;
+}
+.title:hover {
+  background: var(--hover);
+}
+.state {
+  min-width: 74px;
+  padding: 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.state.error {
+  color: var(--danger);
+  font-weight: 700;
+}
+.zoom {
+  min-width: 50px;
+  padding: 0 6px;
+  white-space: nowrap;
+  height: 34px;
+  border-radius: 7px;
+  font-variant-numeric: tabular-nums;
+}
+.zoom:hover {
+  background: var(--hover);
+}
+.help {
+  position: absolute;
+  top: 66px;
+  right: 12px;
+  width: 380px;
+  max-height: calc(100% - 160px);
+  overflow: auto;
+  display: block;
+  padding: 6px;
+}
+.help button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-weight: 800;
+  text-align: left;
+}
+.help button:hover {
+  background: var(--hover);
+}
+.help dl {
+  padding: 0 10px 8px;
+}
+.help div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 6px 0;
+}
+.help dt {
+  font-weight: 700;
+}
+.help dd {
+  color: var(--muted);
+}
+.notice {
+  position: absolute;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 560px;
+  padding: 8px 8px 8px 16px;
+  gap: 8px;
+}
+.text {
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.text:hover {
+  background: var(--hover);
+}
+
+@media (max-width: 900px) {
+  .title {
+    width: 120px;
+  }
+  .state {
+    min-width: 0;
+  }
+}
+.update {
+  position: fixed;
+  z-index: 4;
+  right: 12px;
+  bottom: 16px;
+  max-width: 420px;
+  padding: 6px 6px 6px 16px;
+  gap: 6px;
+}
+@media (max-width: 1400px) {
+  .update {
+    bottom: 130px;
+  }
+}
