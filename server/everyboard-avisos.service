@@ -1,0 +1,22 @@
+[Unit]
+Description=Everyboard - aviso de versao nova
+After=network.target
+
+[Service]
+EnvironmentFile=/etc/everyboard-avisos.env
+ExecStart=/usr/bin/node /opt/everyboard/avisos.mjs
+Restart=always
+RestartSec=3
+DynamicUser=yes
+MemoryMax=96M
+TasksMax=32
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

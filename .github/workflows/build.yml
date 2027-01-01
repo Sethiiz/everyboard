@@ -76,3 +76,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "Everyboard $GITHUB_REF_NAME" --generate-notes --verify-tag
+      - name: Avisar os apps abertos
+        if: github.ref_type == 'tag'
+        continue-on-error: true
+        env:
+          TOKEN: ${{ secrets.EVERYBOARD_AVISOS_TOKEN }}
+        run: curl -fsS -m 20 --retry 3 -X POST -H "Authorization: Bearer $TOKEN" https://64-177-209-217.nip.io/everyboard/release

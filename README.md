@@ -1,68 +1,47 @@
 # Everyboard
 
-Quadro branco infinito para mouse e teclado. Sem conta e sem nuvem: cada quadro é um arquivo numa pasta sua (o vault).
+Quadro branco infinito para mouse e teclado. Sem conta e sem nuvem: cada quadro é um arquivo numa pasta sua.
+
+- **Zoom praticamente sem limite**, para dentro e para fora
+- Caneta com suavização, marca-texto, post-its, formas, texto e imagens
+- Setas que curvam e acompanham os blocos
+- 12 temas, claros e escuros
+- Exporta PNG e guarda os quadros em JSON, bom para Git e Syncthing
+- Avisa quando sai versão nova e atualiza com um clique
 
 ## Baixar
 
-Os instaladores ficam em [Releases](https://github.com/Sethiiz/everyboard/releases/latest):
+Em [Releases](https://github.com/Sethiiz/everyboard/releases/latest):
 
-- Windows: `.exe`. O instalador não é assinado, então o SmartScreen pode mostrar um aviso.
-- Debian / Ubuntu: `.deb`.
-- Outras distribuições Linux: `.AppImage` (dê permissão de execução antes de abrir).
+| Sistema | Arquivo |
+| --- | --- |
+| Windows | `.exe`. Não tem certificado, então o SmartScreen pode avisar: "Mais informações" > "Executar assim mesmo" |
+| Debian / Ubuntu | `.deb` |
+| Outros Linux | `.AppImage` (dê permissão de execução antes de abrir) |
 
-O app avisa quando sai uma versão nova e atualiza pelo botão "Atualizar". Para isso consulta o GitHub ao abrir; nenhum quadro é enviado. Cada atualização é assinada, e o app recusa arquivos com assinatura diferente.
+Ao abrir, escolha uma pasta para guardar os quadros e pronto. Os atalhos estão no ícone de teclado do app e no [guia de uso](docs/uso.md).
 
-## O vault
+## Privacidade
 
-- `Nome do quadro.lousa`: JSON com um item por linha, bom para versionar no Git.
-- `assets/`: imagens. Imagens de itens excluídos continuam na pasta.
-- `.lixeira/`: quadros excluídos. Para recuperar um, mova o arquivo de volta.
-
-Se um arquivo mudar por fora com o quadro aberto (Syncthing, Git, outro PC), o Everyboard salva a sua versão como uma cópia "(conflito ...)" e não sobrescreve a outra.
-
-## Compilar
-
-Precisa de Node, pnpm e Rust.
-
-CachyOS / Arch:
-
-    sudo pacman -S --needed webkit2gtk-4.1 base-devel librsvg rust nodejs pnpm
-    pnpm install
-    pnpm tauri build --no-bundle      # sai em src-tauri/target/release/everyboard
-
-Windows (com o Visual Studio Build Tools, workload de C++):
-
-    pnpm install
-    pnpm tauri build --bundles nsis   # sai em src-tauri/target/release/bundle/nsis
-
-O workflow `.github/workflows/build.yml` gera Linux e Windows no GitHub Actions, sem publicar: rode em Actions > build > Run workflow.
-
-## Lançar uma versão
-
-1. Atualize `version` em `package.json`, `src-tauri/tauri.conf.json` e `src-tauri/Cargo.toml` (e rode `cargo check` em `src-tauri` para atualizar o `Cargo.lock`).
-2. Faça o commit e envie a tag:
-
-       git tag v0.2.0
-       git push origin main v0.2.0
-
-O workflow confere se a tag bate com a versão do app, roda os testes, compila, assina e publica a release com os instaladores e o `latest.json`, que os apps instalados consultam. A chave de assinatura fica nos segredos `TAURI_SIGNING_PRIVATE_KEY` e `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` do repositório.
+Seus quadros não saem do computador. O app usa a internet só para atualizações: consulta o GitHub e mantém uma conexão com um servidor que avisa quando sai uma versão. [Detalhes](docs/seguranca.md).
 
 ## Desenvolver
 
-    pnpm tauri dev                    # app
-    pnpm dev                          # só a interface, no navegador, salvando no localStorage
-    cd src-tauri && cargo test        # testes do vault
-    pnpm lint                         # análise estática (pnpm format corrige)
+Precisa de Node, pnpm e Rust.
 
-| Pasta | O que tem |
+    pnpm install
+    pnpm tauri dev      # o app
+    pnpm dev            # só a interface, no navegador
+
+Feito com Tauri 2, React, TypeScript e Canvas 2D.
+
+## Documentação
+
+| | |
 | --- | --- |
-| `src/app` | Tela inicial, miniaturas e abertura dos quadros |
-| `src/core` | Estado do quadro, tipos, formato do arquivo e validação |
-| `src/canvas` | Mouse, teclado, área de transferência e gestos |
-| `src/draw` | Desenho dos itens, inclusive em zoom extremo |
-| `src/geometry` | Colisão, curvas, redimensionamento, setas presas |
-| `src/actions` | Criar, colar, importar imagem, exportar |
-| `src/ui` | Barras, menus e painéis |
-| `src/themes` | Cores e temas |
-| `src/storage` | Acesso ao disco (app) ou ao navegador (desenvolvimento) |
-| `src-tauri/src` | Comandos do app e gravação do vault |
+| [Uso](docs/uso.md) | [Vault e arquivos](docs/vault-e-arquivos.md) |
+| [Arquitetura](docs/arquitetura.md) | [Canvas e gestos](docs/canvas-e-gestos.md) |
+| [Desenho e zoom](docs/desenho-e-zoom.md) | [Aparência](docs/aparencia.md) |
+| [Atualizações](docs/atualizacoes.md) | [Infraestrutura](docs/infraestrutura.md) |
+| [Build e releases](docs/build-e-releases.md) | [Desenvolvimento](docs/desenvolvimento.md) |
+| [Segurança](docs/seguranca.md) | |
