@@ -2,7 +2,7 @@ import type { Board } from '../core/board'
 import { context2d } from '../core/canvas2d'
 import type { Item } from '../core/types'
 import { drawBoard } from '../draw/board'
-import { loadImage } from '../draw/images'
+import { withImages } from '../draw/images'
 import { drawItem } from '../draw/item'
 import { bounds, fitZoom, union } from '../geometry'
 import { storage } from '../storage'
@@ -24,9 +24,10 @@ export async function exportPng(b: Board, theme: Theme) {
   const c = document.createElement('canvas')
   c.width = Math.ceil(w * k)
   c.height = Math.ceil(h * k)
-  for (let n = 0; n < 50 && src.some(i => i.type === 'image' && loadImage(i.src) === 'loading'); n++)
-    await new Promise(r => setTimeout(r, 100))
-  drawBoard(context2d(c), src, { x: r.x - m, y: r.y - m, z: 1 }, w, h, k, theme, 'plain')
+  const images = src.flatMap(i => (i.type === 'image' ? [{ src: i.src, px: Math.max(i.w, i.h) * k }] : []))
+  await withImages(images, () =>
+    drawBoard(context2d(c), src, { x: r.x - m, y: r.y - m, z: 1 }, w, h, k, theme, 'plain'),
+  )
   try {
     if (await storage.exportPng(b.name, c.toDataURL('image/png').split(',')[1])) {
       b.notice = 'PNG exportado.'

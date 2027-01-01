@@ -3,6 +3,7 @@ import { screenToWorld } from '../core/camera'
 import { context2d } from '../core/canvas2d'
 import type { Item, Pt, Rect, Tool } from '../core/types'
 import { drawBoard } from '../draw/board'
+import { imageClock, trimImages } from '../draw/images'
 import { isBox, topAt } from '../geometry'
 import type { Theme } from '../themes/palettes'
 import type { Gesture } from './gestures/types'
@@ -70,7 +71,9 @@ export class Stage {
     const key = [b.items, b.cam, b.background, b.editing, theme, w, h, dpr]
     if (this.force || key.some((v, i) => v !== this.last[i])) {
       this.resize(Math.round(w * dpr), Math.round(h * dpr))
+      const start = imageClock()
       drawBoard(this.g, b.items, b.cam, w, h, dpr, theme, b.background, b.editing ?? undefined)
+      trimImages(start)
       this.last = key
       this.force = false
     }

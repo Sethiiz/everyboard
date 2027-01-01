@@ -5,6 +5,7 @@ import { loadImage } from './images'
 import { polyPieces, rectPieces } from './outlines'
 import { arcPiece } from './pieces'
 import type { Placed } from './place'
+import { drawShadow } from './shadow'
 import { drawText, FONT } from './text'
 
 export function drawNote(c: CanvasRenderingContext2D, i: Note, t: Theme, p: Placed, editing?: string) {
@@ -14,7 +15,7 @@ export function drawNote(c: CanvasRenderingContext2D, i: Note, t: Theme, p: Plac
   if (deep) fillDeep(c, rectPieces(v, b, 3 * u), v)
   else {
     c.save()
-    if (9 * u * k < 250) {
+    if (9 * u * k < 250 && !drawShadow(c, x, y, w, h, u * k)) {
       c.shadowColor = 'rgba(15,35,27,.22)'
       c.shadowBlur = 9 * u * k
       c.shadowOffsetY = 3 * u * k
@@ -81,12 +82,14 @@ export function drawImage(c: CanvasRenderingContext2D, i: Img, t: Theme, p: Plac
   const W = Math.min(x + w, v.w + 2) - l
   const H = Math.min(y + h, v.h + 2) - a
   if (W <= 0 || H <= 0) return
-  const im = loadImage(i.src)
-  if (im instanceof HTMLImageElement) {
+  const im = loadImage(i.src, Math.max(w, h))
+  if (typeof im === 'object') {
     if (!deep) c.drawImage(im, x, y, w, h)
     else {
-      const sx = im.naturalWidth / w
-      const sy = im.naturalHeight / h
+      const [iw, ih] =
+        im instanceof HTMLImageElement ? [im.naturalWidth, im.naturalHeight] : [im.width, im.height]
+      const sx = iw / w
+      const sy = ih / h
       c.drawImage(im, (l - x) * sx, (a - y) * sy, W * sx, H * sy, l, a, W, H)
     }
   } else {
