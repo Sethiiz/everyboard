@@ -81,4 +81,5 @@ jobs:
         continue-on-error: true
         env:
           TOKEN: ${{ secrets.EVERYBOARD_AVISOS_TOKEN }}
-        run: curl -fsS -m 20 --retry 3 -X POST -H "Authorization: Bearer $TOKEN" https://64-177-209-217.nip.io/everyboard/release
+        run: |
+          curl -fsS -m 20 --retry 3 -X POST -H "Authorization: Bearer $TOKEN" https://64-177-209-217.nip.io/everyboard/release
