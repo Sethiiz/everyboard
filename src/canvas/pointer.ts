@@ -19,7 +19,7 @@ function begin(s: Stage, e: PointerEvent): Gesture | null {
       return select(s, p, e)
     case 'pen':
     case 'marker':
-      return ink(s, p)
+      return ink(s, p, e.timeStamp)
     case 'eraser':
       return erase(s, p)
     case 'note':

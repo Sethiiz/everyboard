@@ -2,6 +2,7 @@ import { bounds, fitZoom, relink, translate, union } from '../geometry'
 import { storage } from '../storage'
 import { type Camera, loadCamera, saveCamera } from './camera'
 import { parse, serialize } from './file'
+import { loadSmooth, saveSmooth } from './smooth'
 import type { Background, Color, Item, Line, Rect, Tool } from './types'
 import { uid } from './types'
 
@@ -17,6 +18,7 @@ export class Board {
   markerColor: Color = 'yellow'
   noteColor: Color = 'yellow'
   size = 4
+  smooth = loadSmooth()
   cam: Camera = { x: -640, y: -400, z: 1 }
   editing: string | null = null
   quick: { id: string; side: number } | null = null
@@ -185,6 +187,11 @@ export class Board {
         'size' in i ? { ...i, size: (i.type === 'stroke' && i.marker ? size * 5 : size) * (i.k ?? 1) } : i,
       )
     else this.emit()
+  }
+
+  setSmooth(v: number) {
+    this.smooth = saveSmooth(v)
+    this.emit()
   }
 
   setCam(c: Camera) {

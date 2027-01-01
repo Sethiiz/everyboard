@@ -1,12 +1,13 @@
 import { type Pt, type Stroke, uid } from '../../core/types'
 import { nearStroke } from '../../geometry'
 import type { Stage } from '../stage'
+import { Lag } from './lag'
 import { snapAngle } from './snap'
 import type { Gesture } from './types'
 
 export const ERASER_R = 12
 
-export function ink(s: Stage, a: Pt): Gesture {
+export function ink(s: Stage, a: Pt, time: number): Gesture {
   const { b } = s
   const marker = b.tool === 'marker'
   const mk = (pts: number[]): Stroke => ({
@@ -22,9 +23,19 @@ export function ink(s: Stage, a: Pt): Gesture {
   let tip = a
   let end = a
   let straight = false
+  let raf = 0
+  const lag = b.smooth > 0 ? new Lag(a, time, b.smooth) : null
   const show = (q: number[]) => {
     s.live.item = mk(q)
     s.draw()
+  }
+  const trail = (p: Pt) => show([...pts, s.round(p.x), s.round(p.y)])
+  const follow = (now: number) => {
+    raf = 0
+    if (!lag || straight) return
+    lag.advance(end, now, add)
+    trail(lag.tip)
+    if (lag.gap * b.cam.z > 0.3) raf = requestAnimationFrame(follow)
   }
   show(pts)
   return {
@@ -35,24 +46,36 @@ export function ink(s: Stage, a: Pt): Gesture {
         return show([a.x, a.y, end.x, end.y].map(s.round))
       }
       end = p
-      for (const q of e.getCoalescedEvents?.() ?? []) step(s.world(q))
+      const passed = e.getCoalescedEvents?.() ?? []
+      if (lag) {
+        for (const q of passed) lag.advance(s.world(q), q.timeStamp, add)
+        lag.advance(p, e.timeStamp, add)
+        raf ||= requestAnimationFrame(follow)
+        return trail(lag.tip)
+      }
+      for (const q of passed) step(s.world(q))
       step(p)
-      show([...pts, s.round(p.x), s.round(p.y)])
+      trail(p)
     },
     up() {
+      cancelAnimationFrame(raf)
+      if (!straight) lag?.finish(0.5 / b.cam.z, add)
       const q = straight ? [a.x, a.y, end.x, end.y].map(s.round) : [...pts, s.round(end.x), s.round(end.y)]
       s.live = {}
       b.change(i => [...i, { ...mk(q), id: uid() }])
     },
     cancel() {
+      cancelAnimationFrame(raf)
       s.live = {}
     },
   }
   function step(p: Pt) {
     tip = { x: tip.x + (p.x - tip.x) * 0.45, y: tip.y + (p.y - tip.y) * 0.45 }
+    add(tip)
+  }
+  function add(p: Pt) {
     const n = pts.length
-    if (Math.hypot(tip.x - pts[n - 2], tip.y - pts[n - 1]) * b.cam.z > 1.5)
-      pts.push(s.round(tip.x), s.round(tip.y))
+    if (Math.hypot(p.x - pts[n - 2], p.y - pts[n - 1]) * b.cam.z > 1.5) pts.push(s.round(p.x), s.round(p.y))
   }
 }
 

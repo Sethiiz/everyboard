@@ -42,6 +42,7 @@ export const SHORTCUTS: [string, [string, string][]][] = [
     [
       ['1 a 8', 'Cores'],
       ['[ e ]', 'Espessura, ou ordem do que está selecionado'],
+      ['Suavização', 'Na caneta e no marca-texto: a tinta segue o cursor com atraso e o traço sai liso'],
       ['Botão direito no sol ou na lua', 'Cor do tema'],
       ['Botão direito na grade', 'Cor dos pontos e da grade'],
     ],

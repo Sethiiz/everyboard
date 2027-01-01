@@ -24,6 +24,7 @@ import { screenToWorld } from '../core/camera'
 import type { Tool } from '../core/types'
 import type { Mode } from '../themes/palettes'
 import { Btn } from './Btn'
+import { Smoothing } from './Smoothing'
 import { Sizes, Swatches } from './Swatches'
 
 const TOOLS: [Tool, string, string, LucideIcon][][] = [
@@ -67,6 +68,12 @@ export function Toolbar({ mode }: { mode: Mode }) {
             <>
               <hr />
               <Sizes value={b.size} />
+            </>
+          )}
+          {(b.tool === 'pen' || b.tool === 'marker') && (
+            <>
+              <hr />
+              <Smoothing />
             </>
           )}
         </div>
